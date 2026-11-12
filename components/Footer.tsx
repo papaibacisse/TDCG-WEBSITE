@@ -5,76 +5,64 @@ import { useModal } from "@/lib/ModalContext";
 import { useCookieConsent } from "@/lib/CookieConsentContext";
 import { SITE } from "@/lib/constants";
 
-const SERVICES_LINKS = ["Audit digital", "Stratégie marketing", "Digitalisation", "Conseil stratégique"];
-
 export default function Footer() {
   const { openModal } = useModal();
   const { openSettings } = useCookieConsent();
 
   return (
-    <footer className="bg-ink text-white/60 pt-12 pb-6">
-      <div className="max-w-[1240px] mx-auto px-8">
-        <div className="grid grid-cols-2 md:grid-cols-[1.6fr_1fr_1fr_1fr] gap-8 pb-10 border-b border-white/10">
+    <footer className="bg-ink text-white/50 border-t border-white/[0.07]">
+      <div className="max-w-[1360px] mx-auto px-8 py-6">
 
-          {/* Brand */}
-          <div className="col-span-2 md:col-span-1">
-            <a href="/" className="inline-block">
+        {/* ── Main row ── */}
+        <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-10 pb-5 border-b border-white/[0.07]">
+
+          {/* Logo + tagline + email — groupés horizontalement */}
+          <div className="flex items-center gap-5 shrink-0">
+            <a href="/" className="shrink-0">
               <Image
                 src="/logo-tdcg.png"
-                alt="TDCG – Teranga Digital Consulting Group"
-                width={110}
-                height={44}
+                alt="TDCG"
+                width={72}
+                height={28}
                 className="object-contain"
               />
             </a>
-            <p className="mt-3 text-[13px] max-w-[260px] text-white/45 leading-relaxed">
-              Cabinet de conseil en transformation digitale et IA, basé au Sénégal, au service des entreprises d&apos;Afrique de l&apos;Ouest.
-            </p>
-            <div className="mt-4">
-              <a href={`mailto:${SITE.email}`} className="text-[12.5px] text-white/40 hover:text-gold transition-colors">
+            <div
+              style={{ width: "1px", height: "32px", background: "rgba(255,255,255,0.1)" }}
+            />
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[12px] text-white/40 leading-tight">
+                Cabinet de conseil en transformation digitale &amp; IA
+              </span>
+              <a
+                href={`mailto:${SITE.email}`}
+                className="text-[12px] leading-tight transition-colors hover:text-gold"
+                style={{ color: "rgba(212,175,90,0.6)" }}
+              >
                 {SITE.email}
               </a>
             </div>
           </div>
 
-          {/* Services */}
-          <div>
-            <h4 className="text-[11px] uppercase tracking-widest text-white/70 font-semibold mb-3">Services</h4>
-            <ul className="flex flex-col gap-2">
-              {SERVICES_LINKS.map((s) => (
-                <li key={s}>
-                  <a href="#expertise" className="text-[13px] text-white/50 hover:text-gold transition-colors">{s}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Spacer */}
+          <div className="hidden md:block flex-1" />
 
-          {/* Cabinet */}
-          <div>
-            <h4 className="text-[11px] uppercase tracking-widest text-white/70 font-semibold mb-3">Cabinet</h4>
-            <ul className="flex flex-col gap-2">
-              <li><a href="/notre-approche" className="text-[13px] text-white/50 hover:text-gold transition-colors">Notre approche</a></li>
-              <li><a href="/expertises" className="text-[13px] text-white/50 hover:text-gold transition-colors">Nos expertises</a></li>
-              <li><a href="/direction" className="text-[13px] text-white/50 hover:text-gold transition-colors">Mot du DG</a></li>
-              <li><a href="#faq" className="text-[13px] text-white/50 hover:text-gold transition-colors">FAQ</a></li>
-            </ul>
-          </div>
-
-          {/* Légal */}
-          <div>
-            <h4 className="text-[11px] uppercase tracking-widest text-white/70 font-semibold mb-3">Légal</h4>
-            <ul className="flex flex-col gap-2">
-              <li><button onClick={() => openModal("mentions-legales")} className="text-[13px] text-white/50 hover:text-gold transition-colors">Mentions légales</button></li>
-              <li><button onClick={() => openModal("privacy")} className="text-[13px] text-white/50 hover:text-gold transition-colors">Confidentialité</button></li>
-              <li><button onClick={openSettings} className="text-[13px] text-white/50 hover:text-gold transition-colors">Cookies</button></li>
-              <li><button onClick={() => openModal("cgu")} className="text-[13px] text-white/50 hover:text-gold transition-colors">CGU</button></li>
-            </ul>
-          </div>
+          {/* Nav links */}
+          <nav className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a href="/notre-approche"    className="text-[12.5px] text-white/40 hover:text-white transition-colors">À propos</a>
+            <a href="/expertises"        className="text-[12.5px] text-white/40 hover:text-white transition-colors">Expertises</a>
+            <a href="/direction"         className="text-[12.5px] text-white/40 hover:text-white transition-colors">Mot du DG</a>
+            <button onClick={() => openModal("mentions-legales")} className="text-[12.5px] text-white/40 hover:text-white transition-colors">Mentions légales</button>
+            <button onClick={() => openModal("privacy")}          className="text-[12.5px] text-white/40 hover:text-white transition-colors">Confidentialité</button>
+            <button onClick={openSettings}                         className="text-[12.5px] text-white/40 hover:text-white transition-colors">Cookies</button>
+          </nav>
         </div>
 
-        <div className="flex flex-wrap justify-between items-center pt-5 gap-3 text-[12px] text-white/30">
-          <span>© 2026 Teranga Digital Consulting Group — Tous droits réservés.</span>
+        {/* ── Copyright ── */}
+        <div className="pt-4 text-[11.5px] text-white/22">
+          © 2026 Teranga Digital Consulting Group — Sénégal · Afrique de l&apos;Ouest — Tous droits réservés.
         </div>
+
       </div>
     </footer>
   );

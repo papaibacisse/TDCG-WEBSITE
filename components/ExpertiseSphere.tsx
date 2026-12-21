@@ -155,7 +155,7 @@ export default function ExpertiseSphere() {
                     />
                   </span>
 
-                  {/* Name */}
+                  {/* Name — les services sont détaillés dans le panneau de droite */}
                   <div className="flex-1 min-w-0">
                     <p
                       className="text-[14px] font-medium leading-snug transition-colors duration-200"
@@ -163,11 +163,6 @@ export default function ExpertiseSphere() {
                     >
                       {domain.name}
                     </p>
-                    {isActive && (
-                      <p className="text-[11.5px] text-white/35 mt-0.5 leading-snug">
-                        {domain.items.slice(0, 2).join(" · ")}
-                      </p>
-                    )}
                   </div>
 
                   {/* Arrow */}

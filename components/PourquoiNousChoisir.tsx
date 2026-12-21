@@ -1,31 +1,32 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
+import { Globe, Target, MapPin, GraduationCap } from "lucide-react";
 
 const DIFFERENTIATORS = [
   {
-    num: "01",
+    icon: Globe,
     color: "#D4AF5A",
     title: "Rigueur internationale",
     description:
       "Nos méthodes s'appuient sur les standards des meilleurs cabinets mondiaux — McKinsey, BCG, Accenture — adaptées aux réalités africaines. Pas de copier-coller : une synthèse au service de votre contexte.",
   },
   {
-    num: "02",
+    icon: Target,
     color: "#6AB5FF",
     title: "Résultats mesurables",
     description:
       "Nous définissons des KPIs dès le cadrage. Chaque mission est pilotée par des indicateurs concrets. Pas de promesses vagues : un engagement chiffré sur l'impact attendu.",
   },
   {
-    num: "03",
+    icon: MapPin,
     color: "#6AFFB4",
     title: "Ancrage local profond",
     description:
       "Basés au Sénégal, nous comprenons les contraintes locales — réglementation, culture business, dynamiques de marché. Nous ne sommes pas un cabinet étranger qui transpose une approche inadaptée.",
   },
   {
-    num: "04",
+    icon: GraduationCap,
     color: "#FF9A6A",
     title: "Transfert de compétences",
     description:
@@ -149,17 +150,24 @@ export default function PourquoiNousChoisir() {
                   }}
                 />
 
-                {/* Number + gold bar */}
+                {/* Icon + accent bar (engagements indépendants : pas de numérotation) */}
                 <div className="flex items-start gap-3 relative z-[1]">
                   <span
                     className="w-px h-10 shrink-0 transition-all duration-300 mt-1"
                     style={{ background: isHovered ? d.color : "rgba(255,255,255,0.08)" }}
                   />
                   <span
-                    className="font-mono text-[13px] tracking-[2px] font-medium transition-colors duration-300 mt-1"
-                    style={{ color: isHovered ? d.color : "rgba(255,255,255,0.25)" }}
+                    className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300"
+                    style={{
+                      background: isHovered ? `${d.color}18` : "rgba(255,255,255,0.04)",
+                    }}
                   >
-                    {d.num}
+                    <d.icon
+                      size={17}
+                      aria-hidden="true"
+                      style={{ color: isHovered ? d.color : "rgba(255,255,255,0.35)" }}
+                      className="transition-colors duration-300"
+                    />
                   </span>
                 </div>
 

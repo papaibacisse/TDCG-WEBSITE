@@ -66,11 +66,11 @@ const SCENARIOS: Scenario[] = [
       </svg>
     ),
     inputs: [
-      { id: "nbEmployes", label: "Employés concernés par les tâches répétitives", unit: "personnes", min: 1, max: 200, step: 1, default: 5, hint: "Nombre d'employés passant du temps sur des tâches automatisables" },
-      { id: "hParSemaine", label: "Heures/semaine consacrées aux tâches répétitives (par employé)", unit: "h/semaine", min: 1, max: 40, step: 1, default: 10, hint: "Estimation du temps hebdomadaire sur des tâches automatisables" },
+      { id: "nbEmployes", label: "Employés concernés par les tâches répétitives", unit: "personnes", min: 1, max: 200, step: 1, default: 4, hint: "Nombre d'employés passant du temps sur des tâches automatisables" },
+      { id: "hParSemaine", label: "Heures/semaine consacrées aux tâches répétitives (par employé)", unit: "h/semaine", min: 1, max: 40, step: 1, default: 8, hint: "Estimation du temps hebdomadaire sur des tâches automatisables" },
       { id: "coutHoraire", label: "Coût horaire moyen d'un employé (charges incluses)", unit: "FCFA/h", min: 2000, max: 50000, step: 500, default: 6000, hint: "Salaire brut + charges / (52 semaines × heures hebdo)" },
-      { id: "tauxAutomatisation", label: "Taux d'automatisation estimé", unit: "%", min: 20, max: 95, step: 5, default: 60, hint: "Part des tâches réellement automatisables (60–80% est réaliste)" },
-      { id: "coutProjet", label: "Investissement du projet d'automatisation", unit: "FCFA", min: 500000, max: 50000000, step: 500000, default: 5000000, hint: "Coût total : développement + intégration + formation" },
+      { id: "tauxAutomatisation", label: "Taux d'automatisation estimé", unit: "%", min: 20, max: 95, step: 5, default: 50, hint: "Part des tâches réellement automatisables (40–60% est réaliste en phase 1)" },
+      { id: "coutProjet", label: "Investissement du projet d'automatisation", unit: "FCFA", min: 500000, max: 50000000, step: 500000, default: 6000000, hint: "Coût total : développement + intégration + formation" },
       { id: "margeOperationnelle", label: "Marge opérationnelle actuelle de l'entreprise", unit: "%", min: 5, max: 60, step: 1, default: 20, hint: "Permet de calculer l'impact sur la marge nette" },
     ],
     compute: (v) => {

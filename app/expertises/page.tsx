@@ -152,7 +152,7 @@ export default function ExpertisesPage() {
                         ))}
                         {expertise.items.length > 5 && (
                           <li className={`text-[12px] ${accent.text} opacity-60 pl-4.5 mt-1`}>
-                            +{expertise.items.length - 5} autres prestations
+                            +{expertise.items.length - 5} {expertise.items.length - 5 === 1 ? "autre prestation" : "autres prestations"}
                           </li>
                         )}
                       </ul>
@@ -181,7 +181,7 @@ export default function ExpertisesPage() {
               <div className="flex flex-wrap gap-3 justify-center">
                 <ContactModalButton />
                 <Link
-                  href="/#expertise"
+                  href="/notre-approche"
                   className="flex items-center gap-2 text-white border border-white/20 hover:border-white/40 text-[15px] rounded-full px-8 py-4 transition-colors"
                 >
                   Voir notre approche

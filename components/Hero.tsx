@@ -172,7 +172,7 @@ export default function Hero() {
               fontWeight: 400,
             }}
           >
-            Dakar · Afrique
+            Louga · Sénégal
           </span>
         </div>
 

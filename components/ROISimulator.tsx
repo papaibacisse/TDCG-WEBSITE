@@ -6,7 +6,7 @@ import { useReveal } from "@/lib/useReveal";
 import { SECTORS, ROI_SECTOR_BASELINE } from "@/lib/constants";
 
 // ─── Taux d'économies opérationnelles par secteur (% des charges annuelles) ───
-// Source : benchmarks transformation digitale Afrique subsaharienne + études McKinsey Africa
+// Hypothèses indicatives (non issues d'une étude publiée) — à documenter avant toute communication
 const SECTOR_OPEX_SAVINGS: Record<string, number> = {
   "Administration publique": 0.08,
   Finance: 0.14,

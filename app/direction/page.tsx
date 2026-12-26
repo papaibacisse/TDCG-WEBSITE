@@ -340,8 +340,8 @@ export default function DirectionPage() {
                   <div className="grid grid-cols-2 divide-x divide-white/[0.07]"
                     style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
                     {[
-                      { n: "5+", l: "Années d'expertise" },
-                      { n: "11", l: "Secteurs couverts" },
+                      { n: "2026", l: "Création de TDCG" },
+                      { n: "11", l: "Secteurs adressés" },
                     ].map(({ n, l }) => (
                       <div key={l} className="p-4 text-center">
                         <p className="font-display font-semibold text-[#D4AF5A] text-[22px] leading-none">{n}</p>

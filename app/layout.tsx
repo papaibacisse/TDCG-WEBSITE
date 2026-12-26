@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   openGraph: {
     title: "Teranga Digital Consulting Group",
-    description: "Le premier cabinet africain de conseil en transformation digitale et IA pour les entreprises d'Afrique de l'Ouest.",
+    description: "Cabinet de conseil sénégalais en transformation digitale et IA, au service des entreprises et institutions d'Afrique de l'Ouest.",
     url: SITE_URL,
     siteName: "TDCG",
     locale: "fr_SN",

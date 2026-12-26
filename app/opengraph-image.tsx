@@ -63,7 +63,7 @@ export default function OpengraphImage() {
             fontFamily: "serif",
           }}
         >
-          Le premier cabinet africain de conseil en transformation digitale et IA pour les entreprises d'Afrique de l'Ouest.
+          Cabinet de conseil sénégalais en transformation digitale et IA, au service des entreprises et institutions d'Afrique de l'Ouest.
         </div>
 
         <div

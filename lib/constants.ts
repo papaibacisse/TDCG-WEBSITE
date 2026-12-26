@@ -5,7 +5,7 @@
 export const SITE = {
   name: "Teranga Digital Consulting Group",
   shortName: "TDCG",
-  tagline: "Le premier cabinet africain de conseil en transformation digitale et IA.",
+  tagline: "Cabinet de conseil en transformation digitale et IA, basé au Sénégal.",
   domain: "terangadigitalconsultinggroup.com",
   email: "contact@terangadigitalconsultinggroup.com",
   phones: ["+221 77 255 44 22"],

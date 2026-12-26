@@ -11,7 +11,7 @@ export default function CtaFinal() {
     <section className="bg-navy text-white text-center py-[120px] relative overflow-hidden">
       <div ref={ref} className="reveal max-w-[1240px] mx-auto px-8">
         <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-gold mb-4 justify-center w-full">
-          <span className="w-6 h-px bg-gold" /> Passons à l&apos;action
+          <span className="w-6 h-px bg-gold" /> Bâtir aujourd&apos;hui, valoriser demain
         </div>
         <h2 className="font-display text-[clamp(32px,4vw,48px)] max-w-[680px] mx-auto mb-6 text-white leading-tight">
           Prêt à transformer votre organisation avec TDCG ?

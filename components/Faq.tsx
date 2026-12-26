@@ -37,7 +37,7 @@ const FAQ_ITEMS = [
   {
     category: "Clients",
     q: "Intervenez-vous uniquement au Sénégal ?",
-    a: "Notre ancrage est sénégalais mais notre périmètre est ouest-africain et francophone. Nous avons accompagné des organisations au Sénégal, en Côte d'Ivoire, au Mali et au Maroc. Nos équipes peuvent intervenir en présentiel ou à distance selon le contexte de la mission.",
+    a: "Notre ancrage est sénégalais et notre ambition ouest-africaine et francophone. Nous intervenons au Sénégal et, selon le contexte de la mission, dans d'autres pays de la région. Nos équipes peuvent intervenir en présentiel ou à distance selon le contexte de la mission.",
   },
   {
     category: "Garanties",

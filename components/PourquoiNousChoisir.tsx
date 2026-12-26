@@ -9,7 +9,7 @@ const DIFFERENTIATORS = [
     color: "#D4AF5A",
     title: "Rigueur internationale",
     description:
-      "Nos méthodes s'appuient sur les standards des meilleurs cabinets mondiaux — McKinsey, BCG, Accenture — adaptées aux réalités africaines. Pas de copier-coller : une synthèse au service de votre contexte.",
+      "Nos méthodes s'appuient sur les meilleures pratiques internationales du conseil, adaptées aux réalités africaines. Pas de copier-coller : une synthèse au service de votre contexte.",
   },
   {
     icon: Target,

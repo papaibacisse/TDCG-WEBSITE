@@ -32,7 +32,7 @@ export default function Footer() {
             />
             <div className="flex flex-col gap-0.5">
               <span className="text-[12px] text-white/40 leading-tight">
-                Cabinet de conseil en transformation digitale &amp; IA
+                Transformer vos idées en résultats.
               </span>
               <a
                 href={`mailto:${SITE.email}`}

@@ -22,7 +22,7 @@
 
 ## 4. Sauvegarde
 Le site n'a pas de base de données : il se compose de (a) le code, (b) les variables d'environnement, (c) les e-mails reçus.
-- **Code** : GitHub `papaibacisse/TDCG-WEBSITE`. Étiquette de sauvegarde : `backup-avant-securite-2026-12-26` (état juste avant ce durcissement). Créer une étiquette avant chaque grosse modification : `git tag backup-AAAA-MM-JJ && git push origin backup-AAAA-MM-JJ`.
+- **Code** : GitHub `papaibacisse/TDCG-WEBSITE`. Point de sauvegarde : le commit `bdbd6fe` (état juste avant ce durcissement). Créer une étiquette avant chaque grosse modification : `git tag backup-AAAA-MM-JJ && git push origin backup-AAAA-MM-JJ`.
 - **Variables d'environnement** : noter la liste des noms (pas les valeurs) dans un gestionnaire de mots de passe ; conserver les valeurs dans ce gestionnaire uniquement.
 - **Demandes clients** : conservées dans la boîte mail de réception (`SMTP_TO`). Activer la rétention/archivage chez l'hébergeur mail. Si une demande n'arrive pas, vérifier les logs Vercel (Runtime Logs, filtre `/api/`).
 - **Copie complète** : `git clone --mirror https://github.com/papaibacisse/TDCG-WEBSITE.git` → à archiver chaque mois sur un disque ou un cloud personnel.
@@ -37,7 +37,7 @@ Le site n'a pas de base de données : il se compose de (a) le code, (b) les vari
 git revert <commit_fautif>      # annule proprement un commit
 git push origin main            # Vercel redéploie
 # ou revenir à l'étiquette de sauvegarde :
-git checkout -b retour-arriere backup-avant-securite-2026-12-26
+git checkout -b retour-arriere bdbd6fe
 ```
 
 **Ordre de diagnostic** : 1) Vercel → Deployments (build en erreur ?) 2) Runtime Logs (erreurs API) 3) variables SMTP présentes ? 4) test d'un formulaire.

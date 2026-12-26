@@ -8,10 +8,12 @@ import { useState } from "react";
 function ContactModal({ onClose }: { onClose: () => void }) {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
+    setError(false);
     const form = e.currentTarget;
     const data = {
       name: (form.elements.namedItem("name") as HTMLInputElement).value,
@@ -23,10 +25,19 @@ function ContactModal({ onClose }: { onClose: () => void }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          nom: data.name,
+          email: data.email,
+          entreprise: "–",
+          services: "Contact depuis la page Direction",
+          message: `${data.message}\n\nTéléphone : ${data.phone || "non renseigné"}`,
+        }),
       });
       if (res.ok) setSent(true);
-    } catch {}
+      else setError(true);
+    } catch {
+      setError(true);
+    }
     setLoading(false);
   }
 
@@ -67,17 +78,22 @@ function ContactModal({ onClose }: { onClose: () => void }) {
           <form onSubmit={handleSubmit} className="px-7 py-6 space-y-4">
             <div className="relative">
               <User size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" />
-              <input name="name" required placeholder="Nom complet" className="w-full bg-white/[0.05] border border-white/[0.09] rounded-xl pl-10 pr-4 py-3 text-[14px] text-white placeholder-white/30 focus:outline-none focus:border-[#D4AF5A]/50 transition-colors" />
+              <input name="name" required maxLength={100} placeholder="Nom complet" className="w-full bg-white/[0.05] border border-white/[0.09] rounded-xl pl-10 pr-4 py-3 text-[14px] text-white placeholder-white/30 focus:outline-none focus:border-[#D4AF5A]/50 transition-colors" />
             </div>
             <div className="relative">
               <Mail size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" />
-              <input name="email" type="email" required placeholder="Adresse e-mail" className="w-full bg-white/[0.05] border border-white/[0.09] rounded-xl pl-10 pr-4 py-3 text-[14px] text-white placeholder-white/30 focus:outline-none focus:border-[#D4AF5A]/50 transition-colors" />
+              <input name="email" type="email" required maxLength={254} placeholder="Adresse e-mail" className="w-full bg-white/[0.05] border border-white/[0.09] rounded-xl pl-10 pr-4 py-3 text-[14px] text-white placeholder-white/30 focus:outline-none focus:border-[#D4AF5A]/50 transition-colors" />
             </div>
             <div className="relative">
               <Phone size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" />
-              <input name="phone" type="tel" placeholder="Téléphone (optionnel)" className="w-full bg-white/[0.05] border border-white/[0.09] rounded-xl pl-10 pr-4 py-3 text-[14px] text-white placeholder-white/30 focus:outline-none focus:border-[#D4AF5A]/50 transition-colors" />
+              <input name="phone" type="tel" maxLength={30} placeholder="Téléphone (optionnel)" className="w-full bg-white/[0.05] border border-white/[0.09] rounded-xl pl-10 pr-4 py-3 text-[14px] text-white placeholder-white/30 focus:outline-none focus:border-[#D4AF5A]/50 transition-colors" />
             </div>
-            <textarea name="message" required rows={4} placeholder="Votre message…" className="w-full bg-white/[0.05] border border-white/[0.09] rounded-xl px-4 py-3 text-[14px] text-white placeholder-white/30 focus:outline-none focus:border-[#D4AF5A]/50 transition-colors resize-none" />
+            <textarea name="message" required maxLength={4000} rows={4} placeholder="Votre message…" className="w-full bg-white/[0.05] border border-white/[0.09] rounded-xl px-4 py-3 text-[14px] text-white placeholder-white/30 focus:outline-none focus:border-[#D4AF5A]/50 transition-colors resize-none" />
+            {error && (
+              <p role="alert" className="text-[13px] text-red-300">
+                L&apos;envoi a échoué. Réessayez ou écrivez-nous à contact@terangadigitalconsultinggroup.com
+              </p>
+            )}
             <button type="submit" disabled={loading} className="w-full flex items-center justify-center gap-2.5 bg-[#D4AF5A] hover:bg-[#E0BB3F] disabled:opacity-60 text-black font-semibold text-[14.5px] rounded-full py-3.5 transition-colors">
               {loading ? "Envoi…" : "Envoyer le message"}
               {!loading && <Send size={15} />}

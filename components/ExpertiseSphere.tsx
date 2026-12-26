@@ -289,12 +289,7 @@ export default function ExpertiseSphere() {
                   <button
                     onClick={() => {
                       if (active.slug === "marketing-croissance-digitale") {
-                        const el = document.getElementById("roi-simulateur");
-                        if (el) {
-                          el.scrollIntoView({ behavior: "smooth", block: "start" });
-                        } else {
-                          window.location.href = "/#roi-simulateur";
-                        }
+                        window.location.href = "/outils-intelligents/simulateur-roi";
                       } else {
                         openModal(active.cta.action);
                       }

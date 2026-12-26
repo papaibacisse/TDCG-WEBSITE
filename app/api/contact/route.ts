@@ -1,41 +1,35 @@
 import { NextResponse } from "next/server";
 import { sendMail } from "@/lib/mailer";
-import { escapeHtml, sanitizeEmail } from "@/lib/formSecurity";
+import { escapeHtml, readForm } from "@/lib/formSecurity";
 
 export async function POST(req: Request) {
   try {
-    const { nom, email, entreprise, services, message, website } = await req.json();
-
-    // Honeypot anti-bot : ce champ est invisible pour un humain mais souvent
-    // rempli automatiquement par les robots de spam. S'il est rempli, on
-    // fait semblant que tout s'est bien passé sans envoyer d'email.
-    if (website) {
-      return NextResponse.json({ success: true });
-    }
-
-    if (!nom || !email || !entreprise || !message) {
-      return NextResponse.json({ error: "Champs manquants." }, { status: 400 });
-    }
-
-    const safeEmail = sanitizeEmail(email);
-    if (!safeEmail) {
-      return NextResponse.json({ error: "Adresse email invalide." }, { status: 400 });
-    }
+    const f = await readForm(req, "contact", {
+      nom: { max: 100, required: true },
+      email: { max: 254, required: true, email: true },
+      entreprise: { max: 150, required: true },
+      services: { max: 300 },
+      message: { max: 5000, required: true },
+    });
+    if (!f.ok) return f.res;
+    // Honeypot rempli : on feint le succès sans envoyer d'email.
+    if (f.spam) return NextResponse.json({ success: true });
+    const d = f.data;
 
     const html = `
       <h2>Nouvelle demande depuis le site TDCG</h2>
-      <p><strong>Nom :</strong> ${escapeHtml(nom)}</p>
-      <p><strong>Email :</strong> ${escapeHtml(safeEmail)}</p>
-      <p><strong>Entreprise :</strong> ${escapeHtml(entreprise)}</p>
-      <p><strong>Services souhaités :</strong> ${escapeHtml(services)}</p>
+      <p><strong>Nom :</strong> ${escapeHtml(d.nom)}</p>
+      <p><strong>Email :</strong> ${escapeHtml(d.email)}</p>
+      <p><strong>Entreprise :</strong> ${escapeHtml(d.entreprise)}</p>
+      <p><strong>Services souhaités :</strong> ${escapeHtml(d.services)}</p>
       <p><strong>Message :</strong></p>
-      <p>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>
+      <p>${escapeHtml(d.message).replace(/\n/g, "<br/>")}</p>
     `;
 
     await sendMail({
       subject: "Nouvelle demande depuis le site TDCG",
       html,
-      replyTo: safeEmail,
+      replyTo: d.email,
     });
 
     return NextResponse.json({ success: true });

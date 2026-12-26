@@ -103,16 +103,16 @@ export default function DevisModal() {
         <div className="grid grid-cols-2 gap-4">
           <label className="flex flex-col gap-2 text-[13.5px] font-semibold text-white/85">
             Prénom*
-            <input name="prenom" required placeholder="Prénom" className={inputClass} />
+            <input name="prenom" maxLength={80} required placeholder="Prénom" className={inputClass} />
           </label>
           <label className="flex flex-col gap-2 text-[13.5px] font-semibold text-white/85">
             Nom*
-            <input name="nomfamille" required placeholder="Nom" className={inputClass} />
+            <input name="nomfamille" maxLength={80} required placeholder="Nom" className={inputClass} />
           </label>
         </div>
         <label className="flex flex-col gap-2 text-[13.5px] font-semibold text-white/85">
           Email professionnel*
-          <input name="email" type="email" required placeholder="nom@entreprise.com" className={inputClass} />
+          <input name="email" maxLength={254} type="email" required placeholder="nom@entreprise.com" className={inputClass} />
         </label>
 
         <label className="flex flex-col gap-2 text-[13.5px] font-semibold text-white/85">

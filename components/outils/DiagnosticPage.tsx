@@ -748,7 +748,7 @@ export default function DiagnosticPage() {
                   onSubmit={async (e) => {
                     e.preventDefault();
                     try {
-                      await fetch("/api/contact", {
+                      const r = await fetch("/api/contact", {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
@@ -759,8 +759,11 @@ export default function DiagnosticPage() {
                           message: `Score global : ${globalPct}/100 — Niveau : ${level.label}. Demande de rapport complet.`,
                         }),
                       });
-                    } catch {}
-                    setEmailSubmitted(true);
+                      if (!r.ok) throw new Error("send_failed");
+                      setEmailSubmitted(true);
+                    } catch {
+                      alert("L'envoi a échoué. Réessayez ou écrivez-nous à contact@terangadigitalconsultinggroup.com");
+                    }
                   }}
                   className="flex flex-col sm:flex-row gap-3"
                 >

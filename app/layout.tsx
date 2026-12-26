@@ -43,6 +43,9 @@ export const metadata: Metadata = {
   title: "Teranga Digital Consulting Group — Cabinet de conseil en transformation digitale et IA en Afrique",
   description:
     "TDCG accompagne entreprises, institutions publiques et startups d'Afrique de l'Ouest dans leur transformation digitale, leur pilotage stratégique et leur développement.",
+  alternates: { canonical: "./" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  twitter: { card: "summary_large_image" },
   openGraph: {
     title: "Teranga Digital Consulting Group",
     description: "Le premier cabinet africain de conseil en transformation digitale et IA pour les entreprises d'Afrique de l'Ouest.",

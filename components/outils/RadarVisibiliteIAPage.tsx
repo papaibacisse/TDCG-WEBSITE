@@ -259,7 +259,6 @@ export default function RadarVisibiliteIAPage() {
           entreprise: form.entreprise,
           services: "Radar Visibilité IA",
           message,
-          website: form.siteWeb,
         }),
       });
 

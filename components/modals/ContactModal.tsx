@@ -86,8 +86,7 @@ export default function ContactModal() {
           <label className="flex flex-col gap-2 text-[13.5px] font-semibold text-white/85">
             Nom complet*
             <input
-              name="nom"
-              type="text"
+              name="nom" maxLength={100} type="text"
               required
               placeholder="Prénom et Nom"
               className="bg-white/5 border border-white/15 rounded-sm px-4 py-3.5 text-white placeholder-white/35 text-[14.5px] focus:outline-none focus:border-gold focus:bg-white/[0.08]"
@@ -96,8 +95,7 @@ export default function ContactModal() {
           <label className="flex flex-col gap-2 text-[13.5px] font-semibold text-white/85">
             Email professionnel*
             <input
-              name="email"
-              type="email"
+              name="email" maxLength={254} type="email"
               required
               placeholder="nom@entreprise.com"
               className="bg-white/5 border border-white/15 rounded-sm px-4 py-3.5 text-white placeholder-white/35 text-[14.5px] focus:outline-none focus:border-gold focus:bg-white/[0.08]"
@@ -106,8 +104,7 @@ export default function ContactModal() {
           <label className="flex flex-col gap-2 text-[13.5px] font-semibold text-white/85">
             Entreprise*
             <input
-              name="entreprise"
-              type="text"
+              name="entreprise" maxLength={150} type="text"
               required
               placeholder="Ex. : TDCG SARL"
               className="bg-white/5 border border-white/15 rounded-sm px-4 py-3.5 text-white placeholder-white/35 text-[14.5px] focus:outline-none focus:border-gold focus:bg-white/[0.08]"
@@ -140,8 +137,7 @@ export default function ContactModal() {
           <label className="flex flex-col gap-2 text-[13.5px] font-semibold text-white/85">
             Votre message*
             <textarea
-              name="message"
-              required
+              name="message" maxLength={5000} required
               placeholder="Dites-nous en quelques mots ce qui vous amène..."
               className="bg-white/5 border border-white/15 rounded-sm px-4 py-3.5 text-white placeholder-white/35 text-[14.5px] min-h-[110px] resize-y focus:outline-none focus:border-gold focus:bg-white/[0.08]"
             />
